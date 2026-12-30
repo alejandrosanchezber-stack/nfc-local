@@ -10,9 +10,10 @@
 <body>
   <main class="container" id="app">
     <header class="header">
-      <h1 id="biz-name">Cargando...</h1>
-      <p id="biz-category" class="badge"></p>
-    </header>
+  <img id="biz-logo" class="logo" src="" alt="" style="display: none;" />
+  <h1 id="biz-name">Cargando...</h1>
+  <p id="biz-category" class="badge"></p>
+</header>
 
     <a id="cta-google" class="cta-google" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">
       <span class="cta-icon" aria-hidden="true">
@@ -65,6 +66,12 @@
         document.title = client.nombre;
         document.getElementById("biz-name").textContent = client.nombre;
         document.getElementById("biz-category").textContent = client.rubro || "";
+        if (client.logo) {
+  const logoEl = document.getElementById("biz-logo");
+  logoEl.src = client.logo;
+  logoEl.alt = `Logo de ${client.nombre}`;
+  logoEl.style.display = "block";
+}
 
         if (client.resena_google) {
           const cta = document.getElementById("cta-google");

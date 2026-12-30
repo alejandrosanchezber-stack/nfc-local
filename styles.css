@@ -120,3 +120,15 @@ body {
   color: #9ca3af;
   line-height: 1;
 }
+
+.logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 14px;
+  margin: 0 auto 14px;
+  background-color: #ffffff;
+  padding: 6px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
