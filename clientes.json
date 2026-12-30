@@ -1,0 +1,25 @@
+
+{
+  "ferreteria-etcheverry": {
+    "nombre": "Ferretería Etcheverry",
+    "rubro": "FERRETERÍA",
+    "resena_google": "https://g.page/r/TU_LINK_DE_RESENAS/review",
+    "como_llegar": "https://maps.google.com/?q=Ferreteria+Etcheverry",
+    "instagram": "https://instagram.com/ferreteriaetcheverry",
+    "whatsapp": "https://wa.me/5493580000000?text=Hola%2C%20los%20contacto%20desde%20la%20tarjeta%20NFC",
+    "tiktok": "https://tiktok.com/@ferreteriaetcheverry",
+    "sitio_web": "https://ferreteriaetcheverry.com.ar",
+    "mercado_pago": "https://link.mercadopago.com.ar/tuusuario"
+  },
+  "ejemplo-panaderia": {
+    "nombre": "Panadería Del Centro",
+    "rubro": "PANADERÍA Y CONFITERÍA",
+    "resena_google": "https://g.page/r/OTRO_LINK/review",
+    "como_llegar": "https://maps.google.com/?q=Panaderia+Del+Centro",
+    "instagram": "https://instagram.com/panaderiadelcentro",
+    "whatsapp": "https://wa.me/5493581111111",
+    "tiktok": "",
+    "sitio_web": "",
+    "mercado_pago": "https://link.mercadopago.com.ar/otracuenta"
+  }
+}

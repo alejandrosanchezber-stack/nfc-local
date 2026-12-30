@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjeta Digital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container" id="app">
+    <header class="header">
+      <h1 id="biz-name">Cargando...</h1>
+      <p id="biz-category" class="badge"></p>
+    </header>
+
+    <a id="cta-google" class="cta-google" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">
+      <span class="cta-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </span>
+      <span class="cta-text">
+        <strong>Dejanos una reseña</strong> en Google
+      </span>
+    </a>
+
+    <nav class="links-list" id="links-container"></nav>
+  </main>
+
+  <script>
+    const ICONS = {
+      como_llegar: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+      whatsapp: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`,
+      sitio_web: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      mercado_pago: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#009EE3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`
+    };
+
+    const LABELS = {
+      como_llegar: "Cómo llegar",
+      instagram: "Instagram",
+      whatsapp: "WhatsApp",
+      tiktok: "TikTok",
+      sitio_web: "Sitio web",
+      mercado_pago: "Pagar con Mercado Pago"
+    };
+
+    async function loadClient() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("c");
+
+      try {
+        const res = await fetch("./clientes.json");
+        const data = await res.json();
+        const client = slug && data[slug] ? data[slug] : null;
+
+        if (!client) {
+          document.getElementById("biz-name").textContent = "Comercio no encontrado";
+          document.getElementById("biz-category").style.display = "none";
+          return;
+        }
+
+        document.title = client.nombre;
+        document.getElementById("biz-name").textContent = client.nombre;
+        document.getElementById("biz-category").textContent = client.rubro || "";
+
+        if (client.resena_google) {
+          const cta = document.getElementById("cta-google");
+          cta.href = client.resena_google;
+          cta.style.display = "flex";
+        }
+
+        const container = document.getElementById("links-container");
+        Object.keys(LABELS).forEach((key) => {
+          const url = client[key];
+          if (!url) return;
+
+          const a = document.createElement("a");
+          a.className = "link-card";
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `
+            <span class="link-left">
+              <span class="link-icon">${ICONS[key]}</span>
+              <span class="link-label">${LABELS[key]}</span>
+            </span>
+            <span class="chevron" aria-hidden="true">›</span>
+          `;
+          container.appendChild(a);
+        });
+      } catch (err) {
+        document.getElementById("biz-name").textContent = "Error al cargar";
+      }
+    }
+
+    loadClient();
+  </script>
+</body>
+</html>
