@@ -1,38 +1,36 @@
-
 {
-  "ferreteria-etcheverry": {
-    "nombre": "Ferretería Etcheverry",
-    "rubro": "FERRETERÍA",
-    "resena_google": "https://g.page/r/TU_LINK_DE_RESENAS/review",
-    "como_llegar": "https://maps.google.com/?q=Ferreteria+Etcheverry",
-    "instagram": "https://instagram.com/ferreteriaetcheverry",
-    "whatsapp": "https://wa.me/5493580000000?text=Hola%2C%20los%20contacto%20desde%20la%20tarjeta%20NFC",
-    "tiktok": "https://tiktok.com/@ferreteriaetcheverry",
-    "sitio_web": "https://ferreteriaetcheverry.com.ar",
-    "mercado_pago": "https://link.mercadopago.com.ar/tuusuario"
-  },
   "ejemplo-panaderia": {
-    "nombre": "Panadería Del Centro",
-    "rubro": "PANADERÍA Y CONFITERÍA",
+    "nombre": "Panaderia del Centro",
+    "rubro": "Panaderia",
+    "logo": "",
     "resena_google": "https://g.page/r/OTRO_LINK/review",
     "como_llegar": "https://maps.google.com/?q=Panaderia+Del+Centro",
     "instagram": "https://instagram.com/panaderiadelcentro",
     "whatsapp": "https://wa.me/5493581111111",
     "tiktok": "",
     "sitio_web": "",
-    "mercado_pago": "https://link.mercadopago.com.ar/otracuenta"
+    "mercado_pago": "https://link.mercadopago.com.ar/otracuenta",
+    "titular": "",
+    "cuit": "",
+    "cvu": "",
+    "alias": "",
+    "bancos": ""
   },
   "javier-romero-barberia": {
     "nombre": "Javier Romero Salon",
     "rubro": "Barberia",
     "logo": "./logos/Logo-Javi-comprimido.png",
-    "resena_google": "https://www.google.com/maps/place/JAVIER+ROMERO+SALON/@-32.4486623,-64.3932525,700m/data=!3m1!1e3!4m8!3m7!1s0x95d280f175a9395f:0x5a2f3cf5dcbaf83e!8m2!3d-32.4486623!4d-64.3932525!9m1!1b1!16s%2Fg%2F11x07_9ls8!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    "resena_google": "https://www.google.com/maps/place/JAVIER+ROMERO+SALON/",
     "como_llegar": "https://maps.app.goo.gl/UAhVF2dwFtxk2Rnv9",
-    "instagram": "https://www.instagram.com/javier.romero_salon?knvt=MzRmc3hlemh3d3J3",
+    "instagram": "https://www.instagram.com/javier.romero_salon",
     "whatsapp": "https://wa.link/alh3v1",
-    "tiktok": "https://www.tiktok.com/@javierromero_salon?is_from_webapp=1&sender_device=pc",
+    "tiktok": "https://www.tiktok.com/@javierromero_salon",
     "sitio_web": "",
-    "mercado_pago": "https://link.mercadopago.com.ar/fradelstore"
-
-}
+    "mercado_pago": "https://link.mercadopago.com.ar/fradelstore",
+    "titular": "Javier Romero",
+    "cuit": "20-38110233-6",
+    "cvu": "0000003100067812921666",
+    "alias": "javierromero94",
+    "bancos": "mercadopago|modo|banconacion|brubank|naranjax|santander|uala"
+  }
 }

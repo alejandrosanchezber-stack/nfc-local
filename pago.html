@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datos para transferencia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #fff;
+      padding: 6px;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 4px; }
+    .sub { font-size: 0.9rem; color: #94a3b8; margin-bottom: 20px; }
+    .field {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    button.copy {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button.copy.ok { background: #22c55e; }
+    .bancos-title {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin: 18px 0 10px;
+    }
+    .bancos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .bancos img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .error { color: #f87171; }
+  </style>
+</head>
+<body>
+  <main class="card" id="app">
+    <p class="sub">Cargando datos de pago...</p>
+  </main>
+
+  <script>
+        const BANCO_LABELS = {
+  mercadopago: "Mercado Pago",
+  modo: "MODO",
+  banconacion: "Banco Nación",
+  brubank: "Brubank",
+  naranjax: "Naranja X",
+  santander: "Santander",
+  uala: "Ualá"
+};
+
+
+
+    function copiar(texto, btn) {
+      navigator.clipboard.writeText(texto).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copiado";
+        btn.classList.add("ok");
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove("ok");
+        }, 1600);
+      });
+    }
+
+    function rowHTML(label, value, conCopiar = false) {
+      if (!value) return "";
+      const btn = conCopiar
+        ? `<button class="copy" data-copy="${value.replace(/"/g, "&quot;")}">Copiar</button>`
+        : "";
+      return `
+        <div class="field">
+          <div class="label">${label}</div>
+          <div class="row">
+            <span class="value">${value}</span>
+            ${btn}
+          </div>
+        </div>
+      `;
+    }
+
+    async function init() {
+      const app = document.getElementById("app");
+      const slug = new URLSearchParams(window.location.search).get("c");
+
+      if (!slug) {
+        app.innerHTML = `<p class="error">Falta el parámetro ?c= en la URL.</p>`;
+        return;
+      }
+
+      try {
+        const res = await fetch("./clientes.json?v=" + Date.now());
+        const data = await res.json();
+        const cliente = data[slug];
+
+        if (!cliente) {
+          app.innerHTML = `<p class="error">Comercio no encontrado.</p>`;
+          return;
+        }
+
+        const bancos = (cliente.bancos || "")
+          .split("|")
+          .map(b => b.trim().toLowerCase())
+          .filter(Boolean);
+
+        const bancosHTML = bancos.length
+          ? `
+            <div class="bancos-title">Podés transferir desde</div>
+            <div class="bancos">
+              ${bancos
+                .map(b => {
+                  const alt = BANCO_LABELS[b] || b;
+                  return `<img src="./bancos/${b}.png" alt="${alt}" title="${alt}" />`;
+                })
+                .join("")}
+            </div>
+          `
+          : "";
+
+        const logoHTML = cliente.logo
+          ? `<img class="logo" src="${cliente.logo}" alt="${cliente.nombre}" />`
+          : "";
+
+        app.innerHTML = `
+          ${logoHTML}
+          <h1>${cliente.nombre || "Datos de transferencia"}</h1>
+          <p class="sub">${cliente.rubro || ""}</p>
+          ${rowHTML("Titular", cliente.titular)}
+          ${rowHTML("CUIT", cliente.cuit, true)}
+          ${rowHTML("CVU / CBU", cliente.cvu, true)}
+          ${rowHTML("Alias", cliente.alias, true)}
+          ${bancosHTML}
+          <a class="back" href="./index.html?c=${encodeURIComponent(slug)}">← Volver al perfil</a>
+        `;
+
+        app.querySelectorAll("button[data-copy]").forEach(btn => {
+          btn.addEventListener("click", () => copiar(btn.dataset.copy, btn));
+        });
+      } catch (err) {
+        app.innerHTML = `<p class="error">Error al cargar los datos.</p>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
